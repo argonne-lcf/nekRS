@@ -6,14 +6,13 @@
 #include <string.h>
 #include <math.h>
 #include "gslib.h"
-#include "name.h"
 
 #include "crs_xxt.hpp"
 
-#define crs_setup PREFIXED_NAME(crs_xxt_setup)
-#define crs_solve PREFIXED_NAME(crs_xxt_solve)
-#define crs_stats PREFIXED_NAME(crs_xxt_stats)
-#define crs_free  PREFIXED_NAME(crs_xxt_free )
+#define crs_setup GS_PREFIXED_NAME(crs_xxt_setup)
+#define crs_solve GS_PREFIXED_NAME(crs_xxt_solve)
+#define crs_stats GS_PREFIXED_NAME(crs_xxt_stats)
+#define crs_free  GS_PREFIXED_NAME(crs_xxt_free )
 
 /*
   portable log base 2

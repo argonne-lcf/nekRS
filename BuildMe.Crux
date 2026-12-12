@@ -34,9 +34,13 @@ echo ${NEKRS_HOME}
 export INSTALL_DIR=${NEKRS_HOME}
 
 #...
+#.. NOTE: "set -e" does not stop the script when a command inside an "&&" chain
+#..       fails, so a failed build used to exit with status 0 and still repoint the
+#..       "current" symlink at the broken build. The explicit "|| { ...; exit 1; }"
+#..       below stops the script (non-zero exit) before the symlink is updated.
 cmake -S . -B ${BUILD_DIR} -DCMAKE_INSTALL_PREFIX=${INSTALL_DIR}  -Wfatal-errors && \
 cmake --build ${BUILD_DIR} --parallel 8 && \
-cmake --install ${BUILD_DIR}
+cmake --install ${BUILD_DIR} || { echo "BUILD FAILED: see output above; not updating the current symlink" >&2; exit 1; }
 
 #...
 ln -fsn ${which_build} current
